@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <title>Chamada - Lista de Alunos</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 24px; background:#f5f5f5; color:#222; }
+    .card { background:#fff; padding:20px; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.08); max-width:600px; margin:auto; }
+    h1 { margin-top:0; }
+    input[type="text"] {
+      width:100%; padding:10px; margin-top:10px;
+      font-size:16px; box-sizing:border-box;
+    }
+    button {
+      margin-top:10px; padding:10px 14px; font-size:16px;
+      cursor:pointer; border:none; border-radius:6px;
+      background:#2b7cff; color:white;
+    }
+    #lista {
+      margin-top:18px; padding:12px; background:#eef3ff;
+      border-radius:6px;
+      white-space:pre-line;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Chamada da Aula</h1>
+    <p>Digite o nome do aluno. Para encerrar, deixe o campo vazio e clique em "Adicionar".</p>
+
+    <input id="nome" type="text" placeholder="Nome do aluno..." autocomplete="off">
+    <button id="add">Adicionar</button>
+
+    <div id="lista" style="display:none;"></div>
+  </div>
+
+  <script>
+    const alunos = [];
+    const input = document.getElementById("nome");
+    const btn = document.getElementById("add");
+    const lista = document.getElementById("lista");
+
+    btn.addEventListener("click", () => {
+      const nome = input.value.trim();
+
+      if (nome === "") {
+        lista.style.display = "block";
+        lista.innerText = "Lista de alunos:\n\n" + alunos.join("\n");
+        input.disabled = true;
+        btn.disabled = true;
+        return;
+      }
+
+      alunos.push(nome);
+      input.value = "";
+      input.focus();
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") btn.click();
+    });
+  </script>
+</body>
+</html>
